@@ -292,6 +292,7 @@ function isQuestionDataRow(row) {
 async function parseQuestionRowsFromWordFile(file) {
   const htmlResult = await mammoth.convertToHtml({ buffer: file.buffer }, {
     includeDefaultStyleMap: true,
+    styleMap: ['u => u'],
     preserveEmptyParagraphs: false
   });
 
