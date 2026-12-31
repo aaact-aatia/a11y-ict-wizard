@@ -215,8 +215,23 @@ i.info {
 
 [role="treeitem"].informative label,
 [role="treeitem"].informative input {
-  cursor: not-allowed;
-  opacity: 0.7;
+  cursor: default;
+}
+
+[role="treeitem"].informative .checkbox .name {
+  font-style: italic;
+  color: #4a4a4a;
+}
+
+.clause-tree [role="treeitem"].informative .checkbox .number,
+.clause-tree [role="treeitem"].informative .checkbox .name {
+  cursor: default;
+}
+
+.informative-clauses-note {
+  margin: 10px 0 0 10px;
+  font-size: 14px;
+  color: #333333;
 }
 
 .clause-tree .checkbox {

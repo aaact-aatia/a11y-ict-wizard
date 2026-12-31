@@ -22,7 +22,7 @@ mixin createTree(tree)
     -var selected = itemExists && item.clauses.indexOf(clauseNode.clause.id) > -1 ? 'checked' : false
     if clauseNode.children.length === 0
       //- Add aria-checked properties via javascript (need to check for mixed state)
-      li.endNode(role='treeitem' class=clauseNode.clause.informative ? 'informative' : '' aria-expanded='false')
+      li.endNode(role='treeitem' class=clauseNode.clause.informative ? 'informative' : '' aria-expanded='false' aria-describedby=clauseNode.clause.informative ? 'informative-clauses-note' : undefined)
         +fpsCheckbox(clauseNode.clause, selected, true)
     else
       li.parentNode(role='treeitem' aria-expanded='false')
@@ -47,6 +47,7 @@ fieldset#clauses
   //- aria-labelledby is not be necessary due to the fieldset legend
   //- aria-multiselectable='false' indicates this is a single-selection tree
   //- treeitems use aria-checked property rather than aria-selected (to express 'mixed' state)
+  p#informative-clauses-note.informative-clauses-note Informative clauses are automatically included for reference and are not counted as testable requirements. They cannot be deselected independently.
   ul.clause-tree(role='tree' aria-multiselectable='false')
     +createTree(clause_tree)
   div.wb-inv(aria-live="polite")
